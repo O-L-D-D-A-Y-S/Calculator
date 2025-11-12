@@ -1,1 +1,1 @@
-# Calculator
+A browser based calculator. created using html css and vanilla js
