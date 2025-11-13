@@ -56,3 +56,17 @@ function populate(num,cssClass,values = undefined){
         document.querySelector(cssClass).append(div)
     }
 }
+
+function powerHouse(){
+    let btns = document.querySelector(".btns")
+    btns.addEventListener("click",(e)=>{
+        if (e.target.classList.contains("pOfBtns")){
+            checkIfNumberOrOperator(e.target.innerText)
+        }
+    })
+}
+
+
+function checkIfNumberOrOperator(charArray){
+    let nums = []
+}

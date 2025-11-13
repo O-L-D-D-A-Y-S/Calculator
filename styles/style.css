@@ -153,13 +153,13 @@ section{
 
 .last{
     width: 75%;
-    height: 40px;
+    height: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.last p{
+.equal{
     width: 60px;
     height: 100%;
     font-size: 25px;
@@ -172,6 +172,10 @@ section{
     box-shadow: var(--box-shadow);
 }
 
-.last p:active{
+.equal:active{
     box-shadow: var(--inactive);
+}
+
+.marginRight{
+    margin-right: 40px;
 }
