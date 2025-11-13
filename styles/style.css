@@ -1,11 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Rubik+Microbe&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
 
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    overflow: hidden;
+    overflow-x: hidden;
+}
+
+html{
+    --width:350px;
+    --height:420px;
+    --box-shadow: 4px 3px rgba(0,0,0,0.1);
+    --inactive: 0px 0px rgba(0,0,0,0.1);
 }
 
 
@@ -21,11 +29,149 @@ section{
 
 
 .calculator{
-    width: 350px;
-    height: 400px;
+    width: var(--width);
+    height: var(--height);
     background-color: rgb(255, 255, 255);
     border-radius: 6px;
     border-right: 1px solid black;
     border-bottom: 1px solid black;
     box-shadow: 10px 6px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.display{
+    width: var(--width);
+    height: 100px;
+    background-color: rgb(200, 216, 189);
+}
+
+.body{
+    width: 100%;
+}
+
+.btns{
+    height: calc(var(--height) - 120px);
+    display: flex;
+    flex-direction: column;
+}
+
+.back{
+    display: flex;
+    width: 100%;
+    height:calc(var(--height) / 5);
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0px 8px;
+    margin-top: 10px;
+}
+
+.clear{
+    margin-top: 7px;
+    background-color: rgb(110, 103, 103);
+    width: 50px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    color: white;
+    box-shadow: var(--box-shadow);
+}
+
+.clear:active{
+    box-shadow: var(--inactive);
+}
+
+.circle{
+    width: 40px;
+    height: 40px;
+    background-color: rgb(110, 103, 103);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    padding-left: 7px;
+    box-shadow: var(--box-shadow);
+}
+
+
+.circle:active{
+    box-shadow: var(--inactive);
+}
+
+.mainContainer{
+    width: 100%;
+    padding: 0px 5px;
+    height: calc(var(--height)/2);
+    display: flex;
+    overflow: visible;
+}
+
+.numbers{
+    width: 75%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.outerDivOfBtns{
+    width: 70px;
+    height: 40px;
+}
+
+.pOfBtns{
+    width: 40px;
+    height: 40px;
+    background-color: salmon;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    box-shadow: var(--box-shadow);
+}
+
+.pOfBtns:active{
+    box-shadow: var(--inactive)
+}
+
+.operators{
+    width: 25%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    height: calc(100% + 30px);
+}
+
+.operators div p{
+    background-color: greenyellow;
+    box-shadow: 5px 1px rgba(0,0,0,0.1);
+    font-family: "Poppins", sans-serif;;
+}
+
+
+.last{
+    width: 75%;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.last p{
+    width: 60px;
+    height: 100%;
+    font-size: 25px;
+    background-color: rgb(110, 103, 103);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    box-shadow: var(--box-shadow);
+}
+
+.last p:active{
+    box-shadow: var(--inactive);
 }
