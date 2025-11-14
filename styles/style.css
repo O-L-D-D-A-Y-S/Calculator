@@ -2,6 +2,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
 
+@font-face {
+    font-family: "digitalDisplay";
+    src: url(../fonts/digital\ display\ tfb.ttf);
+}
+
+
 *{
     margin: 0;
     padding: 0;
@@ -178,4 +184,18 @@ section{
 
 .marginRight{
     margin-right: 40px;
+}
+
+.display{
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    font-size: 30px;
+    padding-bottom: 10px;
+    padding-right: 10px;
+    font-family: "digitalDisplay",sans-serif;
+}
+
+.display p{
+    letter-spacing: 3px;
 }

@@ -1,3 +1,8 @@
+let firstNum = ""
+let secondNum = ""
+let operator = undefined
+
+
 function add(num1, num2) {
     return num1 + num2
 }
@@ -22,51 +27,86 @@ function getValues() {
 }
 
 function operate() {
-    let values = getValues()
-    let num1 = (typeof (values[0]) == "number" && values[0] != NaN) ? values[0] : 1
-    let num2 = (typeof (values[2]) == "number" && values[2] != NaN) ? values[2] : 1
-    let operate = values[1]
-    if (operate == "+") {
-        add(num1, num2)
+    let firstNumCopy = Number(firstNum)
+    let secondNumCopy = Number(secondNum)
+    if (operator == "+") {
+        return add(firstNumCopy, secondNumCopy)
     }
-    else if (operate == "-") {
-        subtract(num1, num2)
+    else if (operator == "-") {
+        return subtract(firstNumCopy, secondNumCopy)
     }
-    else if (operate == "*") {
-        multiply(num1, num2)
+    else if (operator == "x") {
+        return multiply(firstNumCopy, secondNumCopy)
     }
     else {
-        divide(num1, num2)
+        return divide(firstNumCopy, secondNumCopy)
     }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    populate(10,".numbers")
-    populate(5,".operators",["+","-","x","/"])
+    populate(10, ".numbers", "numbers")
+    populate(5, ".operators", "op", ["+", "-", "x", "/"])
 })
 
-function populate(num,cssClass,values = undefined){
+function populate(num, cssClass,extraClass, values = undefined) {
     for (let index = 1; index < num; index++) {
         const div = document.createElement("div")
         div.classList.add("outerDivOfBtns")
         const p = document.createElement("p")
         p.classList.add("pOfBtns")
+        p.classList.add(extraClass)
         p.innerText = values == undefined ? index : values[index - 1]
         div.append(p)
         document.querySelector(cssClass).append(div)
     }
 }
 
-function powerHouse(){
-    let btns = document.querySelector(".btns")
-    btns.addEventListener("click",(e)=>{
-        if (e.target.classList.contains("pOfBtns")){
-            checkIfNumberOrOperator(e.target.innerText)
-        }
-    })
+function powerHouse(display,e) {
+    let innerText = e
+    if(operator == undefined){
+        firstNum += innerText
+        display.innerText = firstNum
+    }
+    else if(operator != undefined){
+        secondNum += innerText
+        display.innerText = secondNum
+    }
+    
+}
+
+function setOperator(display,e){
+    let sign = e == "equal" ? undefined : e
+    if (operator == undefined && firstNum.length != 0 && sign != undefined){
+        operator = sign
+        display.innerText = operator
+    }
+    else if(operator != undefined && firstNum.length != 0 && secondNum.length != 0){
+        let result = operate()
+        setVariables(result,sign)
+        display.innerText = firstNum
+    }
+}
+
+function setVariables(result,sign){
+    firstNum = result
+    secondNum = ""
+    operator = sign == undefined ? undefined : sign
 }
 
 
-function checkIfNumberOrOperator(charArray){
-    let nums = []
-}
+document.querySelector(".btns").addEventListener("click", (eventele) => {
+    let display = document.querySelector(".displayText")
+    let eletext = eventele.target.innerText
+    if (eventele.target.classList.contains("numbers")) {
+        powerHouse(display,eletext)
+    }
+    else if(eventele.target.classList.contains("op")){
+        setOperator(display,eletext)
+    }
+    else if(eventele.target.classList.contains("equal")){
+        setOperator(display,"equal")
+    }
+})
+
+
+
